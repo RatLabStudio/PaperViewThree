@@ -486,7 +486,7 @@ function drawCenteredText(text, x, y) {
 }
 
 let percent = 0;
-let timerAmount = 108000 * 1000;
+let timerAmount = 60 * 1000;
 let startTime = 0;
 
 function startTimer() {
