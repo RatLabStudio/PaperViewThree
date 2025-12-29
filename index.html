@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Paper View - Rat Lab Studio</title>
+    <link rel="icon" href="http://ratlabstudio.com/wp-content/uploads/2024/02/RatLabIcon.png" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="ribbon">
+      <button class="windowButton" style="background-color: var(--red)"></button>
+      <button class="windowButton" style="background-color: var(--yellow)"></button>
+      <button class="windowButton" style="background-color: var(--bluegreen)"></button>
+    </div>
+    <div id="sidebar">
+      <br /><br /><br /><br /><br />
+      <h2 style="margin-bottom: 10px"><a href="https://ratlabstudio.com" style="color: rgb(108, 224, 228)">Rat Lab Studio</a></h2>
+      <br />
+      <h2 style="font-weight: normal">Paper Designer</h2>
+      <!--<br /><br />
+      <button id="modeButton" onclick="togglePixelation()">Pixelation</button>-->
+      <br /><br />
+      <button id="colorModeButton" onclick="toggleColorMode()">Light Mode</button>
+      <br /><br />
+      <button id="colorModeButton" onclick="toggleModel()">Technical</button>
+    </div>
+    <button id="sidebarButton" class="sidebarButton" onclick="toggleSidebar()">
+      <div class="buttonLine" style="top: 30%"></div>
+      <div class="buttonLine"></div>
+      <div class="buttonLine" style="top: 70%"></div>
+    </button>
+    <div id="documentBody">
+      <div class="buttonPanel">
+        <div class="sideButtonContainer">
+          <button class="sideButton" id="bootButton"></button>
+          <button class="sideButton" id="powerButton"></button>
+        </div>
+      </div>
+    </div>
+    <div id="css-container">
+      <canvas id="cssCanvas"></canvas>
+    </div>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="os.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>
