@@ -131,12 +131,12 @@ let tt, ampm;
 let voltageSegments = 4;
 let dateString;
 let days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-let tmp = 76;
+let tmp = 0;
 let hum2 = 45;
-let wTemp = "75";
-let wHumidity = "71";
-let wDesc = "Cloudy";
-let wIcon = "-";
+let wTemp = "--";
+let wHumidity = "--";
+let wDesc = "Clear";
+let wIcon = "B";
 let useFahrenheit = true;
 let use12hr = true;
 
@@ -612,8 +612,8 @@ setInterval(function () {
 }, 10);
 
 let timezoneName;
-let cityName;
-let region;
+let cityName = "Null Location";
+let region = "--";
 let wLat;
 let wLon;
 
@@ -633,6 +633,7 @@ async function getLocation() {
       region = doc.region;
       wLat = doc.lat;
       wLon = doc.lon;
+      console.log(wLat, wLon);
 
       // Return the data or use it as needed
       return { timezoneName, cityName, region, wLat, wLon, page };
@@ -642,6 +643,26 @@ async function getLocation() {
   } catch (err) {
     // Equivalent to the DeserializationError check
     console.error("Request or JSON parse failed:", err);
+    document.getElementById("locationMode").innerHTML = "Backup Location API";
+
+    navigator.geolocation.getCurrentPosition((position) => {
+      let lat = position.coords.latitude;
+      let long = position.coords.longitude;
+
+      wLat = lat.toFixed(4);
+      wLon = long.toFixed(4);
+      fetch("https://geolocation-db.com/json/")
+        .then((response) => response.json())
+        .then((data) => {
+          cityName = data.city;
+          region = data.state.substring(0, 2).toUpperCase();
+        })
+        .catch((error) => {
+          console.error("Error fetching IP location:", error);
+          document.getElementById("locationMode").innerHTML = "Location Unknown";
+        });
+    });
+
     return "location error";
   }
 }
