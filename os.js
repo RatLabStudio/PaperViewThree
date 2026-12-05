@@ -330,7 +330,6 @@ let pages = [
   },
 
   function mainPage() {
-    /*
     // Color Setup
     display.fillRect(0, 0, 200, 200, blankColor);
     display.setTextColor(color);
@@ -340,13 +339,14 @@ let pages = [
     display.setFont("bold 14px DejaVu_Sans_Condensed");
     //display.setFont(&DejaVu_Sans_Condensed_Bold_14);
     display.setCursor(15, 25);
-    display.print(country);
+    //display.print(country);
+    display.print("Rat Lab Studio");
 
     // Region
-    display.fillRoundRect(155, 11, 30, 18, 2, color);
+    /*display.fillRoundRect(155, 11, 30, 18, 2, color);
     display.setTextColor(blankColor);
     display.setCursor(161, 25);
-    display.print(region);
+    display.print(region);*/
 
     // Humidity Lines
     //display.fillRect(16, 160, 1, 30, color);
@@ -360,10 +360,11 @@ let pages = [
     dateDesign();
     weatherDesign();
     humidityDesign();
-    */
+    batteryDesign();
+    bottomWidget();
 
     // Color Setup
-    display.fillRect(0, 0, 200, 200, blankColor);
+    /*display.fillRect(0, 0, 200, 200, blankColor);
     display.setTextColor(color);
 
     display.fillRect(125, 0, 3, 125, color); // Vertical Divider
@@ -384,7 +385,7 @@ let pages = [
 
     display.setCursor(40, 185);
     display.setFont("bold 38px Segmented");
-    display.print(tt);
+    display.print(tt);*/
   },
 
   function settingsPage() {
@@ -478,8 +479,8 @@ function weatherDesign() {
   //display.setFont(&DejaVu_Sans_Condensed_Bold_14);
   display.setTextColor(color);
   display.setCursor(15, 55);
-  if (useFahrenheit) display.print(String(wTemp) + "*F, " + String(wDesc));
-  else display.print(String(wTemp) + "*C, " + String(wDesc));
+  if (useFahrenheit) display.print(String(wTemp) + "*F     " + String(hum2) + "%");
+  else display.print(String(wTemp) + "*C     " + String(hum2) + "%");
 
   // Weather Icon
   display.setFont("bold 22px Meteocons");
@@ -491,17 +492,43 @@ function weatherDesign() {
 
 function humidityDesign() {
   // Humidity Icon
-  for (let i = 0; i < 6; i++) display.fillCircle(100, 180 - i * 3, 6 - i, color);
+  for (let i = 0; i < 4; i++) display.fillCircle(71, 51 - i * 2, 4 - i, color);
   //for (int i = 0; i < 6; i++) { display.fillCircle(100, 180 - i * 3, 6 - i, color); }
 
   // Humidity
-  display.setFont("bold 14px DejaVu_Sans_Condensed");
+  /*display.setFont("bold 14px DejaVu_Sans_Condensed");
   //display.setFont(&DejaVu_Sans_Condensed_Bold_14);
   display.setTextColor(color);
   display.setCursor(30, 182);
   display.print("O: " + String(wHumidity) + "%");
-  display.setCursor(118, 182);
-  display.print("I: " + String(hum2) + "%");
+  display.setCursor(140, 182);
+  display.print(String(hum2) + "%");*/
+}
+
+function batteryDesign() {
+  let x = 150,
+    y = 12,
+    w = 30,
+    h = 14;
+  let batteryPercent = 1;
+  display.fillRoundRect(x, y, w, h, 2, color);
+  display.fillRoundRect(x + 1, y + 1, w - 2, h - 2, 2, blankColor);
+  for (let i = 0; i < (w / 2) * batteryPercent - 2; i++) display.fillRoundRect(x + 2 + i * 2, y + 2, 2, h - 4, 2, color);
+  display.fillRoundRect(x + w - 1, y + 3, 3, 8, 2, color);
+  display.fillRect(x + w - 1, y + 4, 2, 6, blankColor);
+}
+
+function bottomWidget() {
+  let x = 15,
+    y = 162;
+  let fullness = 0.75, res = 1;
+  display.fillRoundRect(x, y, 170, 20, 2, color);
+  display.fillRoundRect(x + 1, y + 1, 168, 18, 2, blankColor);
+  for (let i = 0; i < (170 / (res * 2)) * fullness - 1; i++) {
+    for (let j = 0; j < (20 / res); j++) {
+      display.fillRect(x + (i * res * 2) + (j % 2) * res + 1, y + (j * res), res, res, color);
+    }
+  }
 }
 
 function drawCenteredText(text, x, y) {
