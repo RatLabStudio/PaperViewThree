@@ -23,6 +23,9 @@ document.fonts.add(DSEG7);
 const Meteocons = new FontFace("Meteocons", "url(src/fonts/meteocons.ttf)");
 document.fonts.add(Meteocons);
 
+const Segmented = new FontFace("Segmented", "url(src/fonts/dseg14-classic-mini-latin-700-normal.ttf)");
+document.fonts.add(Segmented);
+
 let fontLoaded = false;
 
 class Display {
@@ -327,6 +330,7 @@ let pages = [
   },
 
   function mainPage() {
+    /*
     // Color Setup
     display.fillRect(0, 0, 200, 200, blankColor);
     display.setTextColor(color);
@@ -336,7 +340,7 @@ let pages = [
     display.setFont("bold 14px DejaVu_Sans_Condensed");
     //display.setFont(&DejaVu_Sans_Condensed_Bold_14);
     display.setCursor(15, 25);
-    display.print(cityName);
+    display.print(country);
 
     // Region
     display.fillRoundRect(155, 11, 30, 18, 2, color);
@@ -356,6 +360,31 @@ let pages = [
     dateDesign();
     weatherDesign();
     humidityDesign();
+    */
+
+    // Color Setup
+    display.fillRect(0, 0, 200, 200, blankColor);
+    display.setTextColor(color);
+
+    display.fillRect(125, 0, 3, 125, color); // Vertical Divider
+    display.fillRect(0, 125, 200, 3, color); // Horizontal Divider
+
+    display.fillRect(61, 21, 1, 81, color);
+    display.fillRect(21, 61, 81, 1, color);
+    display.fillRoundRect(53.5, 53.5, 16, 16, 4, color);
+    display.fillCircle(61.5, 61.5, 5, blankColor);
+
+    display.fillRect(128, 0, 72, 72, color); // 10s Background
+    display.fillCircle(162, 36, 30, blankColor); // 10s Outer
+    display.fillCircle(162, 36, 10, color); // 10s Inner
+
+    display.setCursor(135, 100);
+    display.setFont("bold 24px Segmented");
+    display.print("FRI");
+
+    display.setCursor(40, 185);
+    display.setFont("bold 38px Segmented");
+    display.print(tt);
   },
 
   function settingsPage() {
@@ -486,7 +515,7 @@ function drawCenteredText(text, x, y) {
 }
 
 let percent = 0;
-let timerAmount = 60 * 1000;
+let timerAmount = 1800 * 1000;
 let startTime = 0;
 
 function startTimer() {
@@ -616,6 +645,8 @@ let cityName = "Null Location";
 let region = "--";
 let wLat;
 let wLon;
+let country = "--";
+let countryCode = "--";
 
 async function getLocation() {
   try {
@@ -633,6 +664,8 @@ async function getLocation() {
       region = doc.region;
       wLat = doc.lat;
       wLon = doc.lon;
+      country = doc.country;
+      countryCode = doc.countryCode;
       console.log(wLat, wLon);
 
       // Return the data or use it as needed
@@ -655,6 +688,8 @@ async function getLocation() {
         .then((response) => response.json())
         .then((data) => {
           cityName = data.city;
+          country = data.country_name;
+          countryCode = data.country_code;
           region = data.state.substring(0, 2).toUpperCase();
         })
         .catch((error) => {
